@@ -1,12 +1,14 @@
 #include <Arduino.h>
 
 #include "StatusLed.h"
+#include "MusicPlayer.h"
 
 // ------------------------------------------------------------
 // Module instances
 // ------------------------------------------------------------
 
 StatusLed statusLed;
+MusicPlayer musicPlayer(Serial1);
 
 
 // ------------------------------------------------------------
@@ -16,6 +18,7 @@ StatusLed statusLed;
 void setup()
 {
     statusLed.begin();
+    musicPlayer.begin();
 }
 
 
@@ -26,4 +29,5 @@ void setup()
 void loop()
 {
     statusLed.update();
+    musicPlayer.update();
 }

@@ -12,6 +12,7 @@ public:
 
     void playTrack(uint16_t trackNumber);
     void setVolume(uint8_t volume);
+    void nextTrack();
 
 private:
     HardwareSerial& _serial;

@@ -9,6 +9,7 @@ namespace
     constexpr uint8_t CMD_PLAY_TRACK = 0x03;
     constexpr uint8_t CMD_SET_VOLUME = 0x06;
     constexpr uint8_t CMD_REPEAT_ALL = 0x11;
+    constexpr uint8_t CMD_NEXT_TRACK = 0x01;
 
     constexpr uint16_t DEFAULT_TRACK = 1;
 }
@@ -129,4 +130,17 @@ void MusicPlayer::sendCommand(
     };
 
     _serial.write(frame, sizeof(frame));
+}
+
+// ------------------------------------------------------------
+// Next track
+// ------------------------------------------------------------
+
+void MusicPlayer::nextTrack()
+{
+    // Advance to the next track.
+    sendCommand(CMD_NEXT_TRACK, 0);
+
+    // Restore repeat-all mode after skipping.
+    sendCommand(CMD_REPEAT_ALL, 1);
 }

@@ -33,6 +33,12 @@ void VolumeController::begin()
 
 void VolumeController::update()
 {
+    // Wait until the DFPlayer is ready.
+    if (!_musicPlayer.isReady())
+    {
+        return;
+    }
+
     const unsigned long currentTime = millis();
 
     if (currentTime - _lastUpdateTime < UPDATE_INTERVAL_MS)

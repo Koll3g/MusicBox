@@ -12,7 +12,7 @@
 
 constexpr uint8_t VOLUME_POT_PIN = A0;
 constexpr uint8_t NEXT_BUTTON_PIN = D1;
-constexpr uint8_t MOTOR_CONTROL_PIN = D2;
+constexpr uint8_t MOTOR_CONTROL_PIN = D5;
 
 
 // ------------------------------------------------------------

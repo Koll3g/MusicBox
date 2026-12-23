@@ -17,5 +17,5 @@ private:
     uint8_t _pin;
     uint8_t _speed = 191;
 
-    static constexpr uint8_t DEFAULT_SPEED = 255;
+    static constexpr uint8_t DEFAULT_SPEED = 50;
 };

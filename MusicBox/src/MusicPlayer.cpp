@@ -8,8 +8,8 @@ namespace
 {
     constexpr uint8_t CMD_PLAY_TRACK = 0x03;
     constexpr uint8_t CMD_SET_VOLUME = 0x06;
+    constexpr uint8_t CMD_REPEAT_ALL = 0x11;
 
-    constexpr uint8_t DEFAULT_VOLUME = 10;
     constexpr uint16_t DEFAULT_TRACK = 1;
 }
 
@@ -54,10 +54,14 @@ void MusicPlayer::update()
     {
         _initialized = true;
 
-        setVolume(DEFAULT_VOLUME);
+        // Start playback.
         playTrack(DEFAULT_TRACK);
+
+        // Enable continuous playback of all tracks.
+        sendCommand(CMD_REPEAT_ALL, 1);
     }
 }
+
 
 
 // ------------------------------------------------------------

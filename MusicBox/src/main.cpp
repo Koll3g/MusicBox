@@ -4,6 +4,7 @@
 #include "MusicPlayer.h"
 #include "VolumeController.h"
 #include "ButtonController.h"
+#include "MotorController.h"
 
 // ------------------------------------------------------------
 // Pin configuration
@@ -11,6 +12,7 @@
 
 constexpr uint8_t VOLUME_POT_PIN = A0;
 constexpr uint8_t NEXT_BUTTON_PIN = D1;
+constexpr uint8_t MOTOR_CONTROL_PIN = D2;
 
 
 // ------------------------------------------------------------
@@ -31,6 +33,8 @@ ButtonController buttonController(
     musicPlayer
 );
 
+MotorController motorController(MOTOR_CONTROL_PIN);
+
 
 // ------------------------------------------------------------
 // Arduino initialization
@@ -42,6 +46,7 @@ void setup()
     musicPlayer.begin();
     volumeController.begin();
     buttonController.begin();
+    motorController.begin();
 }
 
 
@@ -55,4 +60,5 @@ void loop()
     musicPlayer.update();
     volumeController.update();
     buttonController.update();
+    motorController.update();
 }

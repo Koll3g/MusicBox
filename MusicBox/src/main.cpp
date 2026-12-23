@@ -1,61 +1,29 @@
 #include <Arduino.h>
 
-// ------------------------------------------------------------
-// Configuration
-// ------------------------------------------------------------
-
-constexpr uint8_t STATUS_LED_PIN = LED_BUILTIN;
-
-constexpr unsigned long LED_BLINK_INTERVAL_MS = 500;
-
+#include "StatusLed.h"
 
 // ------------------------------------------------------------
-// Module initialization
+// Module instances
 // ------------------------------------------------------------
 
-void initializeStatusLed()
-{
-    pinMode(STATUS_LED_PIN, OUTPUT);
-
-    // XIAO RA4M1 onboard LED is active-low.
-    digitalWrite(STATUS_LED_PIN, HIGH);
-}
+StatusLed statusLed;
 
 
 // ------------------------------------------------------------
-// Module processing
-// ------------------------------------------------------------
-
-void processStatusLed()
-{
-    static unsigned long lastToggleTime = 0;
-    static bool ledEnabled = false;
-
-    const unsigned long currentTime = millis();
-
-    if (currentTime - lastToggleTime >= LED_BLINK_INTERVAL_MS)
-    {
-        lastToggleTime = currentTime;
-        ledEnabled = !ledEnabled;
-
-        digitalWrite(
-            STATUS_LED_PIN,
-            ledEnabled ? LOW : HIGH
-        );
-    }
-}
-
-
-// ------------------------------------------------------------
-// Arduino entry points
+// Arduino initialization
 // ------------------------------------------------------------
 
 void setup()
 {
-    initializeStatusLed();
+    statusLed.begin();
 }
+
+
+// ------------------------------------------------------------
+// Main processing loop
+// ------------------------------------------------------------
 
 void loop()
 {
-    processStatusLed();
+    statusLed.update();
 }

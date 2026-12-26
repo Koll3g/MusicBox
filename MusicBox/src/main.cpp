@@ -4,7 +4,6 @@
 #include "MusicPlayer.h"
 #include "VolumeController.h"
 #include "ButtonController.h"
-#include "MotorController.h"
 
 // ------------------------------------------------------------
 // Pin configuration
@@ -12,7 +11,6 @@
 
 constexpr uint8_t VOLUME_POT_PIN = A0;
 constexpr uint8_t NEXT_BUTTON_PIN = D1;
-constexpr uint8_t MOTOR_CONTROL_PIN = D5;
 
 
 // ------------------------------------------------------------
@@ -33,20 +31,22 @@ ButtonController buttonController(
     musicPlayer
 );
 
-MotorController motorController(MOTOR_CONTROL_PIN);
-
-
 // ------------------------------------------------------------
 // Arduino initialization
 // ------------------------------------------------------------
 
 void setup()
 {
+    // Serial.begin(115200);
+
+    // Serial.println("MusicBox starting");
+
     statusLed.begin();
     musicPlayer.begin();
     volumeController.begin();
     buttonController.begin();
-    motorController.begin();
+
+    // Serial.println("Setup completed");
 }
 
 
@@ -60,5 +60,12 @@ void loop()
     musicPlayer.update();
     volumeController.update();
     buttonController.update();
-    motorController.update();
+
+    static unsigned long lastMessage = 0;
+
+    if (millis() - lastMessage >= 2000)
+    {
+        lastMessage = millis();
+        // Serial.println("MusicBox alive");
+    }
 }

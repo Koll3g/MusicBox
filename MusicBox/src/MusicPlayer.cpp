@@ -13,6 +13,8 @@ namespace
     constexpr uint8_t CMD_QUERY_INIT = 0x3F;
 
     constexpr uint8_t SD_CARD_AVAILABLE = 0x02;
+
+    constexpr uint8_t DEFAULT_VOLUME = 10;
 }
 
 
@@ -162,11 +164,15 @@ void MusicPlayer::processFrame(const uint8_t* frame)
     // SD card is available.
     _ready = true;
 
+    // Set a safe initial volume before playback.
+    setVolume(DEFAULT_VOLUME);
+
     // Start playback.
     playTrack(DEFAULT_TRACK);
 
     // Enable repeat-all AFTER starting playback.
     sendCommand(CMD_REPEAT_ALL, 1);
+
 }
 
 
